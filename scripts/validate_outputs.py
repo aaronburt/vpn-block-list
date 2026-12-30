@@ -17,6 +17,12 @@ ALLOWED_CATEGORIES = {"vpn", "vpn-infrastructure", "hosting"}
 ASN_KEYS = {"asn", "name", "category", "description"}
 IMPORT_SCRIPT = "crowdsec/docker_crowdsec_ban_import.sh"
 CSV_HEADER = "duration,type,reason,scope,value"
+# File extension per format, and how to find the prefixes in a file of that format.
+FORMATS = {
+    "nftables": {"ext": ".nft", "prefix": re.compile(r"^\t([0-9a-f.:]+/\d+),$", re.M)},
+    "ipset": {"ext": ".ipset", "prefix": re.compile(r"^add \S+ ([0-9a-f.:]+/\d+)$", re.M)},
+    "nginx": {"ext": ".conf", "prefix": re.compile(r"^\t([0-9a-f.:]+/\d+) 1;$", re.M)},
+}
 CSV_ROW = re.compile(r"^24h,ban,VPN Blocklist,range,(\S+)$")
 
 # Ranges that must never be published: blocking them could lock users out of
@@ -107,6 +113,13 @@ class Validator:
                 self.error(f"{where}: description must be a string")
         return entries
 
+    def optional_names(self):
+        path = self.path("optional-lists.json")
+        if not os.path.exists(path):
+            return set()
+        with open(path) as f:
+            return {entry["name"] for entry in json.load(f)}
+
     def read_list(self, rel):
         """Parse a list file, reporting any line that is not in canonical published form."""
         try:
@@ -164,9 +177,13 @@ class Validator:
         def base_lists(pattern):
             return sorted(p for p in glob.glob(self.path(pattern)) if not is_split_file(p))
 
+        optional = self.optional_names()
         category_nets, provider_nets = [], []
         for path in base_lists("lists/*.txt"):
-            category_nets += self.check_list_with_splits(os.path.relpath(path, self.root)) or []
+            nets = self.check_list_with_splits(os.path.relpath(path, self.root)) or []
+            # Optional lists are published here too, but must stay out of the combined list.
+            if os.path.basename(path)[: -len(".txt")] not in optional:
+                category_nets += nets
         for path in base_lists("individual_blocklists/*.txt"):
             provider_nets += self.check_list_with_splits(os.path.relpath(path, self.root)) or []
 
@@ -176,6 +193,10 @@ class Validator:
             ):
                 self.error(f"lists/{category}.txt: missing for category in asn.json")
 
+        for name in sorted(optional):
+            if not os.path.exists(self.path(f"lists/{name}.txt")):
+                self.error(f"lists/{name}.txt: missing for optional-lists.json")
+
         if combined is not None:
             if collapse(category_nets) != combined:
                 self.error("lists/*.txt together do not cover exactly vpn-blocklist.txt")
@@ -184,6 +205,29 @@ class Validator:
                     "individual_blocklists/*.txt together do not cover exactly vpn-blocklist.txt"
                 )
         return combined
+
+    def check_formats(self):
+        lists = ["vpn-blocklist.txt"]
+        for path in sorted(glob.glob(self.path("lists/*.txt"))):
+            if not is_split_file(path):
+                lists.append(os.path.relpath(path, self.root))
+        for rel_list in lists:
+            try:
+                with open(self.path(rel_list)) as f:
+                    expected = f.read().split()
+            except OSError:
+                continue  # already reported by check_lists
+            name = os.path.basename(rel_list)[: -len(".txt")]
+            for format_name, spec in FORMATS.items():
+                rel = f"formats/{format_name}/{name}{spec['ext']}"
+                try:
+                    with open(self.path(rel)) as f:
+                        found = spec["prefix"].findall(f.read())
+                except OSError:
+                    self.error(f"{rel}: missing")
+                    continue
+                if found != expected:
+                    self.error(f"{rel}: prefixes do not match {rel_list}")
 
     def check_crowdsec(self, combined):
         rel = "crowdsec/decisions.csv"
@@ -230,7 +274,9 @@ class Validator:
             actual = hashlib.sha256(f.read()).hexdigest()
         if manifest.get("import_script", {}).get("sha256") != actual:
             self.error(f"{rel}: import_script.sha256 does not match {IMPORT_SCRIPT}")
-        for item in [manifest.get("combined", {})] + manifest.get("categories", []):
+        items = [manifest.get("combined", {})]
+        items += manifest.get("categories", []) + manifest.get("optional", [])
+        for item in items:
             path = item.get("path", "")
             if not os.path.exists(self.path(path)):
                 self.error(f"{rel}: references missing file {path!r}")
@@ -239,6 +285,7 @@ class Validator:
         entries = self.check_asn_json()
         combined = self.check_lists(entries)
         self.check_crowdsec(combined)
+        self.check_formats()
         self.check_readme_checksum()
         if manifest:
             self.check_manifest(manifest)
