@@ -6,6 +6,7 @@ on:
     paths:
       - 'public/**'
       - 'asn.json'
+      - 'optional-lists.json'
       - 'crowdsec/docker_crowdsec_ban_import.sh'
       - 'scripts/build-manifest.py'
       - '.github/workflows/pages.yml'
@@ -37,6 +38,8 @@ jobs:
         uses: actions/checkout@v7
         with:
           ref: main
+          # The manifest reads the date of each list's last change from the git history.
+          fetch-depth: 0
 
       - name: Build Manifest
         run: python3 scripts/build-manifest.py --out public/manifest.json

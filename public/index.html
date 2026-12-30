@@ -33,6 +33,8 @@
   .out-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
   button { font: inherit; font-size: 0.85rem; padding: 4px 10px; border-radius: 6px; border: 1px solid var(--border); background: var(--panel); color: var(--accent); cursor: pointer; }
   .error { color: var(--error); }
+  p.updated { margin: -16px 0 24px; font-size: 0.9rem; }
+  h3 { font-size: 0.9rem; margin: 14px 0 4px; }
   .muted { color: var(--muted); font-size: 0.85rem; }
   table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
   th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--border); }
@@ -45,10 +47,16 @@
 <main>
   <h1>VPN Blocklist Builder</h1>
   <p class="lead">Pick the categories you want to block and copy a ready-made command. The CrowdSec commands verify the import script's SHA256 before running it.</p>
+  <p id="updated" class="updated muted" hidden></p>
 
   <section>
     <h2>1. Categories</h2>
     <div id="categories" class="muted">Loading…</div>
+    <div id="optional-wrap" hidden>
+      <h3>Optional lists</h3>
+      <p class="muted" style="margin: 0">Not part of the combined list. Off unless you select them.</p>
+      <div id="optional"></div>
+    </div>
   </section>
 
   <section>
@@ -59,6 +67,7 @@
       <div class="field"><span>Address family</span>
         <select id="family"><option value="">IPv4 and IPv6</option><option value="ipv4">IPv4 only</option><option value="ipv6">IPv6 only</option></select>
       </div>
+      <div class="field"><span>List format</span><select id="format"><option value="">Plain text</option></select></div>
     </div>
     <label><input id="pin" type="checkbox" checked>
       <span>Pin the import script to the current commit<small>The checksum always matches, and later script changes never break your cron job. The block list data itself still updates daily.</small></span>
@@ -87,8 +96,17 @@ const el = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const fmt = (n) => n.toLocaleString('en-US');
 
-function selectedCategories() {
-  return [...document.querySelectorAll('#categories input:checked')].map((i) => i.value);
+// The daily build normally changes the lists every day, so a long gap means it is stuck.
+const STALE_DAYS = 14;
+
+function checkedValues(id) {
+  return [...document.querySelectorAll(`#${id} input:checked`)].map((i) => i.value);
+}
+
+function changed(iso) {
+  const days = Math.floor((Date.now() - new Date(iso)) / 86400000);
+  const date = new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+  return { days, text: `${date} (${days < 1 ? 'less than a day ago' : days === 1 ? '1 day ago' : `${days} days ago`})` };
 }
 
 function block(title, text) {
@@ -96,13 +114,15 @@ function block(title, text) {
 }
 
 function render() {
-  const cats = selectedCategories();
+  const cats = checkedValues('categories');
+  const optional = checkedValues('optional');
+  const format = manifest.formats.find((f) => f.name === el('format').value);
   const container = el('container').value.trim();
   const family = el('family').value;
   const withFamily = (path) => family ? path.replace(/\.txt$/, `-${family}.txt`) : path;
   const [hour, minute] = (el('time').value || '03:00').split(':').map(Number);
   const errors = [];
-  if (!cats.length) errors.push('Select at least one category.');
+  if (!cats.length && !optional.length) errors.push('Select at least one category or optional list.');
   if (!/^[A-Za-z0-9][A-Za-z0-9_.-]*$/.test(container)) errors.push('Container name may only contain letters, numbers, ".", "_" and "-".');
   el('error').hidden = !errors.length;
   el('error').textContent = errors.join(' ');
@@ -114,9 +134,9 @@ function render() {
   const sha = manifest.import_script.sha256;
 
   // Every category selected is the same as the default full list, so leave CATEGORIES unset.
-  const allSelected = cats.length === manifest.categories.length;
+  const allSelected = cats.length === manifest.categories.length && !optional.length;
   const env = [];
-  if (!allSelected) env.push(`CATEGORIES="${cats.join(' ')}"`);
+  if (!allSelected) env.push(`CATEGORIES="${[...cats, ...optional].join(' ')}"`);
   if (family) env.push(`FAMILY="${family}"`);
   if (container !== 'crowdsec') env.push(`CROWDSEC_CONTAINER="${container}"`);
   const run = `${env.length ? env.join(' ') + ' ' : ''}bash /tmp/cs_import.sh`;
@@ -125,14 +145,23 @@ function render() {
   const once = `${fetchVerify} && ${run}; rm -f /tmp/cs_import.sh`;
   const cron = `${minute} ${hour} * * * ${fetchVerify} >/dev/null 2>&1 && ${run} >/dev/null 2>&1 && echo "$(date): SUCCESS" >> ~/cs_import.log || echo "$(date): FAILED" >> ~/cs_import.log; rm -f /tmp/cs_import.sh`;
 
-  const listUrls = allSelected
-    ? `${CDN}${repo}@main/${withFamily(manifest.combined.path)}`
-    : manifest.categories.filter((c) => cats.includes(c.name)).map((c) => `${CDN}${repo}@main/${withFamily(c.path)}`).join('\n');
+  // Files in the other formats hold both address families, as separate sets where that matters.
+  const listPath = (path) => format
+    ? `formats/${format.name}/${path.split('/').pop().replace(/\.txt$/, format.ext)}`
+    : withFamily(path);
+  // The combined file covers every category, so optional lists are only ever added next to it.
+  const chosen = [
+    ...(cats.length === manifest.categories.length ? [manifest.combined] : manifest.categories.filter((c) => cats.includes(c.name))),
+    ...manifest.optional.filter((o) => optional.includes(o.name)),
+  ];
+  const listUrls = chosen.map((c) => `${CDN}${repo}@main/${listPath(c.path)}`).join('\n');
+  const listTitle = `${format ? `${format.name} file` : 'Plain list URL'}${chosen.length > 1 ? 's' : ''} (${format ? 'IPv4 and IPv6' : 'one CIDR per line'})`;
 
   el('outputs').innerHTML =
     block('CrowdSec: import once', once) +
     block('CrowdSec: daily cron entry (sudo crontab -e)', cron) +
-    block(allSelected ? 'Plain list URL (one CIDR per line)' : 'Plain list URLs (one CIDR per line)', listUrls);
+    block(listTitle, listUrls) +
+    (format ? `<p class="muted">How to load it: <a href="https://github.com/${esc(repo)}#${esc(format.name)}">${esc(format.name)} setup in the README</a>.</p>` : '');
 }
 
 function init(data) {
@@ -141,6 +170,22 @@ function init(data) {
     `<label><input type="checkbox" value="${esc(c.name)}" checked><span><strong>${esc(c.name)}</strong><small>${fmt(c.asns)} ASNs · ${fmt(c.prefixes)} prefixes</small></span></label>`
   ).join('');
   el('categories').classList.remove('muted');
+
+  el('optional').innerHTML = data.optional.map((o) =>
+    `<label><input type="checkbox" value="${esc(o.name)}"><span><strong>${esc(o.title)}</strong><small>${esc(o.description)} ${fmt(o.prefixes)} prefixes${o.last_changed ? `, last changed ${esc(changed(o.last_changed).text)}` : ''}.</small></span></label>`
+  ).join('');
+  el('optional-wrap').hidden = !data.optional.length;
+
+  el('format').insertAdjacentHTML('beforeend', data.formats.map((f) => `<option value="${esc(f.name)}">${esc(f.name)}</option>`).join(''));
+
+  if (data.combined.last_changed) {
+    const last = changed(data.combined.last_changed);
+    const stale = last.days > STALE_DAYS;
+    el('updated').textContent = `Lists last changed ${last.text}.${stale ? ' They normally change daily, so updates may be stuck.' : ''}`;
+    el('updated').classList.toggle('error', stale);
+    el('updated').classList.toggle('muted', !stale);
+    el('updated').hidden = false;
+  }
 
   el('providers').innerHTML = '<tr><th>ASN</th><th>Provider</th><th>Category</th><th class="num">Prefixes</th></tr>' +
     data.providers.map((p) =>
