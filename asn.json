@@ -30,13 +30,13 @@
     "description": "High-performance specialized infrastructure favored by privacy services targeting optimized routing across Asian and European internet exchanges."
   },
   {
-    "asn": 60636,
+    "asn": 30633,
     "name": "LeaseWeb USA, Inc.",
     "category": "vpn-infrastructure",
     "description": "North American routing footprint for LeaseWeb, carrying substantial commercial proxy and anonymizer traffic."
   },
   {
-    "asn": 24961,
+    "asn": 25369,
     "name": "Hydra Communications Ltd",
     "category": "vpn-infrastructure",
     "description": "Wholesale infrastructure host frequently mapped to commercial anonymization tools and scraping proxies."
@@ -144,16 +144,10 @@
     "description": "Major budget hosting provider heavily favored by proxy resellers, scrapers, and anonymization networks."
   },
   {
-    "asn": 46261,
+    "asn": 46562,
     "name": "Performive (Total Server Solutions)",
     "category": "vpn-infrastructure",
     "description": "Infrastructure frequently leased by top-tier consumer VPN brands for North American routing."
-  },
-  {
-    "asn": 8100,
-    "name": "QuadraNet Enterprises LLC",
-    "category": "vpn-infrastructure",
-    "description": "Common VPN and proxy infrastructure provider in North America."
   },
   {
     "asn": 11878,
@@ -180,10 +174,28 @@
     "description": "Budget VPS provider with massive global adoption for private VPNs and proxy relays."
   },
   {
-    "asn": 197019,
+    "asn": 199524,
     "name": "G-Core Labs S.A.",
     "category": "hosting",
     "description": "Global CDN and hosting provider frequently acting as a proxy and VPN transit layer."
+  },
+  {
+    "asn": 46261,
+    "name": "QuickPacket, LLC",
+    "category": "hosting",
+    "description": "US dedicated server and VPS provider."
+  },
+  {
+    "asn": 24961,
+    "name": "WIIT AG (myLoc)",
+    "category": "hosting",
+    "description": "German data center operator offering dedicated servers and VPS, formerly myLoc."
+  },
+  {
+    "asn": 197019,
+    "name": "WEDOS Internet, a.s.",
+    "category": "hosting",
+    "description": "Czech web hosting and VPS provider."
   },
   {
     "asn": 21859,
