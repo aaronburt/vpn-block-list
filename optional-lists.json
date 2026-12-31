@@ -1,0 +1,14 @@
+[
+  {
+    "name": "tor",
+    "title": "Tor exit nodes",
+    "description": "Servers that Tor traffic leaves from. From the Tor Project.",
+    "min_prefixes": 300
+  },
+  {
+    "name": "icloud-private-relay",
+    "title": "iCloud Private Relay",
+    "description": "Apple's relay for iCloud+ subscribers. Blocks ordinary Safari users on iPhone, iPad and Mac. From Apple.",
+    "min_prefixes": 2000
+  }
+]

@@ -11,7 +11,7 @@ The primary way to contribute to this project is by adding new VPN/Proxy/Data Ce
 1. Fork the repository and clone it locally.
 2. Open the `asn.json` file.
 3. Add a new entry to the JSON array (or modify an existing one).
-   - `asn`: The AS Number (number).
+   - `asn`: The AS Number (number). Check who announces it today, for example on [bgp.tools](https://bgp.tools) or [RIPEstat](https://stat.ripe.net). AS numbers change owners, and home internet providers must not be listed.
    - `name`: A short, descriptive name for the provider.
    - `category`: `vpn` (operated by a VPN provider), `vpn-infrastructure` (hosting heavily leased by VPN/proxy brands), or `hosting` (general-purpose cloud/VPS).
    - `description`: (Optional) Additional context about the provider.
@@ -38,7 +38,9 @@ ruff check . && ruff format --check .
 python3 -m pytest tests
 ```
 
-The tests run the real build scripts offline against fixture data, then validate every published format: all lists are valid, canonical, sorted and fully collapsed, the `-ipv4`/`-ipv6` files match their combined list, the category and provider lists cover the combined list exactly, no private or reserved range is included, `decisions.csv` matches the list, and the README cron checksum matches the import script. You can run the same validation on your own build output with `python3 scripts/validate_outputs.py`.
+The tests run the real build scripts offline against fixture data, then validate every published format: all lists are valid, canonical, sorted and fully collapsed, the `-ipv4`/`-ipv6` files match their combined list, the category and provider lists cover the combined list exactly, no private or reserved range is included, `decisions.csv` matches the list, the nftables, ipset and nginx files match their list, and the README cron checksum matches the import script. You can run the same validation on your own build output with `python3 scripts/validate_outputs.py`.
+
+To load the generated nftables, ipset and nginx files with the real programs, run `sudo ./scripts/check-formats.sh`. It uses a separate network namespace, so your own firewall is not touched.
 
 If you change `crowdsec/docker_crowdsec_ban_import.sh`, update the checksum in the README cron example; the tests fail until you do.
 

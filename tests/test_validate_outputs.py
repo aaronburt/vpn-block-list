@@ -87,3 +87,16 @@ def test_catches_readme_checksum_drift(built):
 def test_catches_missing_file(built):
     (built / "lists" / "vpn-ipv6.txt").unlink()
     assert "lists/vpn-ipv6.txt: missing" in errors(built)
+
+
+def test_catches_format_out_of_sync_or_missing(built):
+    append(built / "formats" / "ipset" / "vpn.ipset", "add vpn-ipv4 7.7.7.0/24\n")
+    (built / "formats" / "nginx" / "hosting.conf").unlink()
+    out = errors(built)
+    assert "formats/ipset/vpn.ipset: prefixes do not match" in out
+    assert "formats/nginx/hosting.conf: missing" in out
+
+
+def test_catches_missing_optional_list(built):
+    (built / "optional-lists.json").write_text('[{"name": "tor"}]')
+    assert "lists/tor.txt: missing" in errors(built)

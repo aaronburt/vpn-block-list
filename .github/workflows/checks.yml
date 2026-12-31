@@ -55,3 +55,11 @@ jobs:
 
       - name: Run Tests
         run: python3 -m pytest -q tests
+
+      - name: Install nftables, ipset and nginx
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q nftables ipset nginx-light
+
+      - name: Load Published Formats
+        run: sudo ./scripts/check-formats.sh
