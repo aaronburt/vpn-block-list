@@ -359,6 +359,7 @@ add tor-ipv4-new 138.226.243.223/32
 add tor-ipv4-new 139.99.8.57/32
 add tor-ipv4-new 139.99.172.11/32
 add tor-ipv4-new 139.162.208.30/32
+add tor-ipv4-new 141.11.139.101/32
 add tor-ipv4-new 141.76.72.140/32
 add tor-ipv4-new 141.98.11.62/32
 add tor-ipv4-new 141.239.158.222/32
@@ -819,7 +820,6 @@ add tor-ipv6-new 2600:3c00::f03c:95ff:fe5d:8f00/128
 add tor-ipv6-new 2600:3c03::f03c:95ff:fe5d:562/128
 add tor-ipv6-new 2600:3c04::f03c:95ff:fe41:d42c/128
 add tor-ipv6-new 2600:3c0a::f03c:95ff:fe5d:a877/128
-add tor-ipv6-new 2600:3c0b::f03c:95ff:fefa:bdff/128
 add tor-ipv6-new 2602:2e5:0:ff00::104/128
 add tor-ipv6-new 2602:f6f6:2:2634::1/128
 add tor-ipv6-new 2602:f6f6:2:29c1::1/128
@@ -1221,6 +1221,7 @@ add tor-ipv6-new 2a0f:e586:18dc:2c00::1/128
 add tor-ipv6-new 2a10:8a40:f313::29/128
 add tor-ipv6-new 2a10:c800:1:9cc6::1/128
 add tor-ipv6-new 2a11:6100:0:103:3ab4:2398:df76:ea15/128
+add tor-ipv6-new 2a12:bec0:164:1027::/128
 add tor-ipv6-new 2a12:bec4:1821:631::a/128
 add tor-ipv6-new 2a13:c8c4:5a4::1/128
 add tor-ipv6-new 2a14:7c0:1002:1128::/128
