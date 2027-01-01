@@ -112,7 +112,6 @@ add hosting-ipv4-new 13.140.208.0/20
 add hosting-ipv4-new 13.141.69.0/24
 add hosting-ipv4-new 13.141.126.0/24
 add hosting-ipv4-new 13.143.104.0/23
-add hosting-ipv4-new 14.102.10.0/24
 add hosting-ipv4-new 15.204.0.0/16
 add hosting-ipv4-new 15.235.0.0/16
 add hosting-ipv4-new 16.5.69.0/24
@@ -394,6 +393,7 @@ add hosting-ipv4-new 31.56.38.0/24
 add hosting-ipv4-new 31.56.86.0/24
 add hosting-ipv4-new 31.56.219.0/24
 add hosting-ipv4-new 31.56.239.0/24
+add hosting-ipv4-new 31.57.2.0/24
 add hosting-ipv4-new 31.57.122.0/24
 add hosting-ipv4-new 31.57.124.0/23
 add hosting-ipv4-new 31.57.161.0/24
@@ -448,12 +448,12 @@ add hosting-ipv4-new 37.157.248.0/21
 add hosting-ipv4-new 37.187.0.0/16
 add hosting-ipv4-new 37.202.196.0/24
 add hosting-ipv4-new 37.202.223.0/24
-add hosting-ipv4-new 37.235.245.0/24
 add hosting-ipv4-new 38.4.232.0/24
 add hosting-ipv4-new 38.242.128.0/19
 add hosting-ipv4-new 38.242.192.0/18
 add hosting-ipv4-new 40.27.29.0/24
 add hosting-ipv4-new 40.27.83.0/24
+add hosting-ipv4-new 40.27.145.0/24
 add hosting-ipv4-new 40.27.228.0/24
 add hosting-ipv4-new 40.27.230.0/23
 add hosting-ipv4-new 40.160.0.0/17
@@ -502,6 +502,7 @@ add hosting-ipv4-new 44.30.57.0/24
 add hosting-ipv4-new 44.30.75.0/24
 add hosting-ipv4-new 44.30.77.0/24
 add hosting-ipv4-new 44.30.182.0/23
+add hosting-ipv4-new 44.30.208.0/24
 add hosting-ipv4-new 44.30.211.0/24
 add hosting-ipv4-new 44.30.212.0/23
 add hosting-ipv4-new 44.30.223.0/24
@@ -513,6 +514,7 @@ add hosting-ipv4-new 44.31.18.0/24
 add hosting-ipv4-new 44.31.37.0/24
 add hosting-ipv4-new 44.31.44.0/24
 add hosting-ipv4-new 44.31.64.0/22
+add hosting-ipv4-new 44.31.85.0/24
 add hosting-ipv4-new 44.31.88.0/24
 add hosting-ipv4-new 44.31.106.0/24
 add hosting-ipv4-new 44.31.111.0/24
@@ -539,6 +541,7 @@ add hosting-ipv4-new 44.32.96.0/24
 add hosting-ipv4-new 44.32.128.0/23
 add hosting-ipv4-new 44.32.130.0/24
 add hosting-ipv4-new 44.32.139.0/24
+add hosting-ipv4-new 44.32.150.0/24
 add hosting-ipv4-new 44.32.155.0/24
 add hosting-ipv4-new 44.32.158.0/24
 add hosting-ipv4-new 44.32.163.0/24
@@ -891,8 +894,7 @@ add hosting-ipv4-new 64.176.144.0/20
 add hosting-ipv4-new 64.176.160.0/19
 add hosting-ipv4-new 64.176.192.0/18
 add hosting-ipv4-new 64.177.0.0/17
-add hosting-ipv4-new 64.177.208.0/21
-add hosting-ipv4-new 64.177.224.0/19
+add hosting-ipv4-new 64.177.192.0/18
 add hosting-ipv4-new 64.187.224.0/23
 add hosting-ipv4-new 64.187.227.0/24
 add hosting-ipv4-new 64.187.228.0/22
@@ -1077,6 +1079,7 @@ add hosting-ipv4-new 75.127.4.0/22
 add hosting-ipv4-new 75.127.9.0/24
 add hosting-ipv4-new 75.127.11.0/24
 add hosting-ipv4-new 75.127.12.0/22
+add hosting-ipv4-new 75.153.87.0/24
 add hosting-ipv4-new 76.9.104.0/23
 add hosting-ipv4-new 76.13.0.0/16
 add hosting-ipv4-new 76.74.47.0/24
@@ -1141,11 +1144,9 @@ add hosting-ipv4-new 79.172.250.0/24
 add hosting-ipv4-new 79.175.64.0/24
 add hosting-ipv4-new 79.175.105.0/24
 add hosting-ipv4-new 79.176.29.0/24
-add hosting-ipv4-new 79.176.123.0/24
 add hosting-ipv4-new 79.176.233.0/24
 add hosting-ipv4-new 79.180.32.0/23
 add hosting-ipv4-new 79.182.31.0/24
-add hosting-ipv4-new 79.182.115.0/24
 add hosting-ipv4-new 79.182.137.0/24
 add hosting-ipv4-new 80.65.211.0/24
 add hosting-ipv4-new 80.71.148.0/24
@@ -1203,6 +1204,9 @@ add hosting-ipv4-new 82.29.160.0/19
 add hosting-ipv4-new 82.29.192.0/21
 add hosting-ipv4-new 82.38.23.0/24
 add hosting-ipv4-new 82.38.82.0/24
+add hosting-ipv4-new 82.38.113.0/24
+add hosting-ipv4-new 82.38.131.0/24
+add hosting-ipv4-new 82.38.181.0/24
 add hosting-ipv4-new 82.39.108.0/24
 add hosting-ipv4-new 82.39.207.0/24
 add hosting-ipv4-new 82.39.209.0/24
@@ -1213,6 +1217,7 @@ add hosting-ipv4-new 82.41.134.0/24
 add hosting-ipv4-new 82.41.178.0/24
 add hosting-ipv4-new 82.47.63.0/24
 add hosting-ipv4-new 82.47.98.0/24
+add hosting-ipv4-new 82.47.119.0/24
 add hosting-ipv4-new 82.47.157.0/24
 add hosting-ipv4-new 82.47.158.0/24
 add hosting-ipv4-new 82.47.166.0/24
@@ -1258,7 +1263,6 @@ add hosting-ipv4-new 82.198.224.0/21
 add hosting-ipv4-new 82.198.232.0/23
 add hosting-ipv4-new 82.198.236.0/23
 add hosting-ipv4-new 82.208.20.0/22
-add hosting-ipv4-new 83.98.211.0/24
 add hosting-ipv4-new 83.136.80.0/21
 add hosting-ipv4-new 83.136.214.0/23
 add hosting-ipv4-new 83.136.216.0/22
@@ -1297,7 +1301,6 @@ add hosting-ipv4-new 85.90.212.0/24
 add hosting-ipv4-new 85.90.215.0/24
 add hosting-ipv4-new 85.90.216.0/24
 add hosting-ipv4-new 85.90.244.0/22
-add hosting-ipv4-new 85.92.142.0/24
 add hosting-ipv4-new 85.93.20.0/24
 add hosting-ipv4-new 85.114.128.0/19
 add hosting-ipv4-new 85.117.242.0/24
@@ -1368,8 +1371,8 @@ add hosting-ipv4-new 87.84.66.0/24
 add hosting-ipv4-new 87.84.69.0/24
 add hosting-ipv4-new 87.84.134.0/24
 add hosting-ipv4-new 87.84.152.0/24
-add hosting-ipv4-new 87.84.203.0/24
 add hosting-ipv4-new 87.85.70.0/24
+add hosting-ipv4-new 87.85.224.0/24
 add hosting-ipv4-new 87.85.240.0/24
 add hosting-ipv4-new 87.85.250.0/24
 add hosting-ipv4-new 87.86.16.0/24
@@ -1494,7 +1497,6 @@ add hosting-ipv4-new 91.124.20.0/24
 add hosting-ipv4-new 91.124.22.0/23
 add hosting-ipv4-new 91.124.26.0/23
 add hosting-ipv4-new 91.124.28.0/23
-add hosting-ipv4-new 91.124.33.0/24
 add hosting-ipv4-new 91.124.49.0/24
 add hosting-ipv4-new 91.124.54.0/24
 add hosting-ipv4-new 91.124.86.0/24
@@ -1684,6 +1686,7 @@ add hosting-ipv4-new 94.118.69.0/24
 add hosting-ipv4-new 94.118.89.0/24
 add hosting-ipv4-new 94.118.158.0/24
 add hosting-ipv4-new 94.118.171.0/24
+add hosting-ipv4-new 94.118.217.0/24
 add hosting-ipv4-new 94.130.0.0/16
 add hosting-ipv4-new 94.137.76.0/23
 add hosting-ipv4-new 94.137.94.0/23
@@ -2199,7 +2202,6 @@ add hosting-ipv4-new 109.61.124.0/22
 add hosting-ipv4-new 109.65.19.0/24
 add hosting-ipv4-new 109.65.29.0/24
 add hosting-ipv4-new 109.66.59.0/24
-add hosting-ipv4-new 109.66.133.0/24
 add hosting-ipv4-new 109.74.192.0/20
 add hosting-ipv4-new 109.105.195.0/24
 add hosting-ipv4-new 109.106.240.0/20
@@ -2578,6 +2580,7 @@ add hosting-ipv4-new 151.243.160.0/22
 add hosting-ipv4-new 151.243.234.0/24
 add hosting-ipv4-new 151.243.236.0/24
 add hosting-ipv4-new 151.244.85.0/24
+add hosting-ipv4-new 151.244.172.0/24
 add hosting-ipv4-new 151.245.54.0/24
 add hosting-ipv4-new 151.245.111.0/24
 add hosting-ipv4-new 151.245.181.0/24
@@ -2586,6 +2589,8 @@ add hosting-ipv4-new 151.245.191.0/24
 add hosting-ipv4-new 151.245.238.0/24
 add hosting-ipv4-new 151.246.20.0/24
 add hosting-ipv4-new 151.246.22.0/23
+add hosting-ipv4-new 151.246.29.0/24
+add hosting-ipv4-new 151.246.30.0/24
 add hosting-ipv4-new 151.246.164.0/24
 add hosting-ipv4-new 151.246.177.0/24
 add hosting-ipv4-new 151.246.190.0/24
@@ -2674,7 +2679,6 @@ add hosting-ipv4-new 155.117.6.0/24
 add hosting-ipv4-new 155.117.11.0/24
 add hosting-ipv4-new 155.117.13.0/24
 add hosting-ipv4-new 155.117.127.0/24
-add hosting-ipv4-new 155.117.182.0/24
 add hosting-ipv4-new 155.117.184.0/24
 add hosting-ipv4-new 155.117.197.0/24
 add hosting-ipv4-new 155.117.233.0/24
@@ -2832,7 +2836,6 @@ add hosting-ipv4-new 164.90.252.0/22
 add hosting-ipv4-new 164.92.64.0/18
 add hosting-ipv4-new 164.92.128.0/17
 add hosting-ipv4-new 164.132.0.0/16
-add hosting-ipv4-new 164.138.2.0/24
 add hosting-ipv4-new 165.22.0.0/16
 add hosting-ipv4-new 165.73.240.0/20
 add hosting-ipv4-new 165.84.228.0/24
@@ -2864,7 +2867,6 @@ add hosting-ipv4-new 167.148.125.0/24
 add hosting-ipv4-new 167.148.145.0/24
 add hosting-ipv4-new 167.148.193.0/24
 add hosting-ipv4-new 167.148.200.0/24
-add hosting-ipv4-new 167.148.226.0/24
 add hosting-ipv4-new 167.148.255.0/24
 add hosting-ipv4-new 167.160.160.0/23
 add hosting-ipv4-new 167.160.163.0/24
@@ -3164,6 +3166,7 @@ add hosting-ipv4-new 178.83.143.0/24
 add hosting-ipv4-new 178.83.145.0/24
 add hosting-ipv4-new 178.83.148.0/24
 add hosting-ipv4-new 178.83.156.0/24
+add hosting-ipv4-new 178.83.162.0/24
 add hosting-ipv4-new 178.83.197.0/24
 add hosting-ipv4-new 178.92.17.0/24
 add hosting-ipv4-new 178.92.19.0/24
@@ -3197,6 +3200,7 @@ add hosting-ipv4-new 178.93.191.0/24
 add hosting-ipv4-new 178.93.208.0/24
 add hosting-ipv4-new 178.93.211.0/24
 add hosting-ipv4-new 178.93.216.0/24
+add hosting-ipv4-new 178.93.223.0/24
 add hosting-ipv4-new 178.93.224.0/24
 add hosting-ipv4-new 178.93.227.0/24
 add hosting-ipv4-new 178.93.243.0/24
@@ -3261,6 +3265,7 @@ add hosting-ipv4-new 181.215.68.0/23
 add hosting-ipv4-new 181.215.70.0/24
 add hosting-ipv4-new 181.215.74.0/23
 add hosting-ipv4-new 181.215.76.0/22
+add hosting-ipv4-new 181.215.109.0/24
 add hosting-ipv4-new 181.215.121.0/24
 add hosting-ipv4-new 181.215.122.0/23
 add hosting-ipv4-new 181.215.134.0/23
@@ -3393,7 +3398,7 @@ add hosting-ipv4-new 185.189.228.0/22
 add hosting-ipv4-new 185.190.140.0/24
 add hosting-ipv4-new 185.190.142.0/23
 add hosting-ipv4-new 185.192.96.0/23
-add hosting-ipv4-new 185.193.16.0/23
+add hosting-ipv4-new 185.193.17.0/24
 add hosting-ipv4-new 185.193.66.0/23
 add hosting-ipv4-new 185.194.216.0/22
 add hosting-ipv4-new 185.196.20.0/23
@@ -3525,7 +3530,6 @@ add hosting-ipv4-new 187.41.96.0/19
 add hosting-ipv4-new 187.52.112.0/20
 add hosting-ipv4-new 187.53.96.0/19
 add hosting-ipv4-new 187.53.128.0/20
-add hosting-ipv4-new 187.55.61.0/24
 add hosting-ipv4-new 187.55.224.0/20
 add hosting-ipv4-new 187.77.0.0/16
 add hosting-ipv4-new 187.78.176.0/20
@@ -3567,7 +3571,6 @@ add hosting-ipv4-new 188.241.128.0/22
 add hosting-ipv4-new 188.241.132.0/23
 add hosting-ipv4-new 188.241.220.0/24
 add hosting-ipv4-new 188.245.0.0/16
-add hosting-ipv4-new 188.255.193.0/24
 add hosting-ipv4-new 189.10.112.0/20
 add hosting-ipv4-new 189.11.176.0/20
 add hosting-ipv4-new 189.12.80.0/20
@@ -3666,15 +3669,14 @@ add hosting-ipv4-new 192.3.226.0/23
 add hosting-ipv4-new 192.3.228.0/22
 add hosting-ipv4-new 192.3.232.0/21
 add hosting-ipv4-new 192.3.240.0/20
+add hosting-ipv4-new 192.6.5.0/24
 add hosting-ipv4-new 192.6.107.0/24
-add hosting-ipv4-new 192.6.171.0/24
 add hosting-ipv4-new 192.25.129.0/24
 add hosting-ipv4-new 192.30.124.0/24
 add hosting-ipv4-new 192.34.56.0/21
 add hosting-ipv4-new 192.46.208.0/20
 add hosting-ipv4-new 192.46.224.0/20
 add hosting-ipv4-new 192.48.150.0/24
-add hosting-ipv4-new 192.48.193.0/24
 add hosting-ipv4-new 192.53.112.0/20
 add hosting-ipv4-new 192.53.160.0/20
 add hosting-ipv4-new 192.65.20.0/22
@@ -4301,7 +4303,6 @@ add hosting-ipv4-new 200.102.82.0/23
 add hosting-ipv4-new 200.102.84.0/22
 add hosting-ipv4-new 200.141.0.0/19
 add hosting-ipv4-new 200.234.32.0/19
-add hosting-ipv4-new 201.4.30.0/24
 add hosting-ipv4-new 201.18.192.0/19
 add hosting-ipv4-new 201.24.166.0/23
 add hosting-ipv4-new 201.24.172.0/23
@@ -4556,7 +4557,6 @@ add hosting-ipv4-new 213.239.192.0/18
 add hosting-ipv4-new 213.251.128.0/18
 add hosting-ipv4-new 216.9.164.0/24
 add hosting-ipv4-new 216.30.169.0/24
-add hosting-ipv4-new 216.41.157.0/24
 add hosting-ipv4-new 216.45.48.0/22
 add hosting-ipv4-new 216.45.52.0/23
 add hosting-ipv4-new 216.45.55.0/24
@@ -4717,16 +4717,22 @@ add hosting-ipv6-new 2602:810:6008::/48
 add hosting-ipv6-new 2602:f2dc:c6::/48
 add hosting-ipv6-new 2602:f2dc:d1::/48
 add hosting-ipv6-new 2602:f34c:20::/44
+add hosting-ipv6-new 2602:f34c:f148::/45
+add hosting-ipv6-new 2602:f34c:f150::/44
+add hosting-ipv6-new 2602:f34c:f160::/45
+add hosting-ipv6-new 2602:f34c:f16c::/46
 add hosting-ipv6-new 2602:f652::/40
 add hosting-ipv6-new 2602:f692:1::/48
 add hosting-ipv6-new 2602:f692:2::/48
 add hosting-ipv6-new 2602:f6ac::/36
 add hosting-ipv6-new 2602:f70f:100::/48
+add hosting-ipv6-new 2602:f96d:140::/42
 add hosting-ipv6-new 2602:f96d:f71::/48
 add hosting-ipv6-new 2602:f96d:f72::/48
 add hosting-ipv6-new 2602:f96d:ffb::/48
 add hosting-ipv6-new 2602:f96d:ffd::/48
 add hosting-ipv6-new 2602:f992:d1::/48
+add hosting-ipv6-new 2602:f992:fd::/48
 add hosting-ipv6-new 2602:fa6b::/40
 add hosting-ipv6-new 2602:fad4:45::/48
 add hosting-ipv6-new 2602:fad4:47::/48
@@ -5000,11 +5006,12 @@ add hosting-ipv6-new 2a10:17c7:ff85::/48
 add hosting-ipv6-new 2a10:1c80::/29
 add hosting-ipv6-new 2a10:2500::/29
 add hosting-ipv6-new 2a10:ccc0:ccc0::/47
-add hosting-ipv6-new 2a10:ccc1:412::/48
-add hosting-ipv6-new 2a10:ccc1:46f::/48
-add hosting-ipv6-new 2a10:ccc1:48f::/48
-add hosting-ipv6-new 2a10:ccc1:4e5::/48
-add hosting-ipv6-new 2a10:ccc1:7f7::/48
+add hosting-ipv6-new 2a10:ccc1:431::/48
+add hosting-ipv6-new 2a10:ccc1:47b::/48
+add hosting-ipv6-new 2a10:ccc1:492::/48
+add hosting-ipv6-new 2a10:ccc1:4fa::/48
+add hosting-ipv6-new 2a10:ccc1:784::/48
+add hosting-ipv6-new 2a10:ccc1:7f5::/48
 add hosting-ipv6-new 2a10:fa80:5::/48
 add hosting-ipv6-new 2a10:fa80:6::/48
 add hosting-ipv6-new 2a10:fa80:f::/48
@@ -5013,6 +5020,7 @@ add hosting-ipv6-new 2a10:fa80:110::/46
 add hosting-ipv6-new 2a10:fa80:11f::/48
 add hosting-ipv6-new 2a10:fa80:150::/48
 add hosting-ipv6-new 2a10:fa80:2000::/36
+add hosting-ipv6-new 2a10:fa80:f400::/40
 add hosting-ipv6-new 2a10:fa81:f00::/40
 add hosting-ipv6-new 2a10:fa81:1500::/40
 add hosting-ipv6-new 2a10:fa81:3700::/40
@@ -5040,9 +5048,10 @@ add hosting-ipv6-new 2a13:9500:210::/48
 add hosting-ipv6-new 2a13:9500:234::/48
 add hosting-ipv6-new 2a14:7580:ffb0::/44
 add hosting-ipv6-new 2a14:7581:fa0::/48
+add hosting-ipv6-new 2a14:7581:a700::/48
 add hosting-ipv6-new 2a14:7583:e500::/40
 add hosting-ipv6-new 2a14:7583:ef30::/48
-add hosting-ipv6-new 2a14:7583:f040::/46
+add hosting-ipv6-new 2a14:7583:f050::/46
 add hosting-ipv6-new 2a14:7584:8000::/35
 add hosting-ipv6-new 2a14:ae00:c::/48
 add hosting-ipv6-new 2a14:ae00:100::/48

@@ -214,7 +214,7 @@ add vpn-ipv4-new 149.245.126.0/23
 add vpn-ipv4-new 151.240.11.0/24
 add vpn-ipv4-new 151.240.33.0/24
 add vpn-ipv4-new 151.240.34.0/23
-add vpn-ipv4-new 151.240.36.0/22
+add vpn-ipv4-new 151.240.38.0/23
 add vpn-ipv4-new 151.240.40.0/23
 add vpn-ipv4-new 151.240.42.0/24
 add vpn-ipv4-new 151.240.88.0/23
